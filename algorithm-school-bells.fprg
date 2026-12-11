@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="algorithm-school-bells"/>
+        <attribute name="authors" value="Abdurashidov-Miron"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-11 05:37:08 "/>
+        <attribute name="created" value="QWJkdXJhc2hpZG92LU1pcm9uO1BDLTAxOzIwMjYtMTItMTE7IjA1OjIzOjUwICI7MzI4MA=="/>
+        <attribute name="edited" value="QWJkdXJhc2hpZG92LU1pcm9uO1BDLTAxOzIwMjYtMTItMTE7IjA1OjM3OjA4ICI7MTszMzk2"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="hour" type="Integer" array="False" size=""/>
+            <input variable="hour"/>
+            <output expression="&quot;&#1042;&#1074;&#1077;&#1076;&#1080;&#1090;&#1077; &#1095;&#1072;&#1089;&quot;" newline="True"/>
+            <declare name="minutes" type="Integer" array="False" size=""/>
+            <input variable="minutes"/>
+            <output expression="&quot;&#1042;&#1074;&#1077;&#1076;&#1080;&#1090;&#1077; &#1084;&#1080;&#1085;&#1091;&#1090;&#1099;&quot;" newline="True"/>
+            <declare name="lesson" type="Integer" array="False" size=""/>
+            <input variable="lesson"/>
+            <output expression="&quot;&#1042;&#1074;&#1077;&#1076;&#1080;&#1090;&#1077; &#1091;&#1088;&#1086;&#1082;&quot;" newline="True"/>
+            <declare name="change" type="Integer" array="False" size=""/>
+            <input variable="change"/>
+            <output expression="&quot;&#1042;&#1074;&#1077;&#1076;&#1080;&#1090;&#1077; &#1087;&#1077;&#1088;&#1077;&#1084;&#1077;&#1085;&#1091;&quot;" newline="True"/>
+            <declare name="lessons" type="Integer" array="False" size=""/>
+            <input variable="lessons"/>
+            <output expression="&quot;&#1042;&#1074;&#1077;&#1076;&#1080;&#1090;&#1077; &#1091;&#1088;&#1086;&#1082;&#1080;&quot;" newline="True"/>
+            <declare name="t" type="Integer" array="False" size=""/>
+            <input variable="t"/>
+            <assign variable="t" expression="hour * 60 + minutes"/>
+        </body>
+    </function>
+</flowgorithm>

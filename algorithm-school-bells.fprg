@@ -4,13 +4,14 @@
         <attribute name="name" value="algorithm-school-bells"/>
         <attribute name="authors" value="Abdurashidov-Miron"/>
         <attribute name="about" value=""/>
-        <attribute name="saved" value="2026-12-16 05:24:45 "/>
+        <attribute name="saved" value="2026-12-16 05:36:44 "/>
         <attribute name="created" value="QWJkdXJhc2hpZG92LU1pcm9uO1BDLTAxOzIwMjYtMTItMTE7IjA1OjIzOjUwICI7MzI4MA=="/>
-        <attribute name="edited" value="QWJkdXJhc2hpZG92LU1pcm9uO1BDLTAxOzIwMjYtMTItMTY7IjA1OjI0OjQ1ICI7MjszMzk5"/>
+        <attribute name="edited" value="QWJkdXJhc2hpZG92LU1pcm9uO1BDLTAxOzIwMjYtMTItMTY7IjA1OjM2OjQ0ICI7MzszNDAy"/>
     </attributes>
     <function name="Main" type="None" variable="">
         <parameters/>
         <body>
+            <declare name="k" type="Integer" array="False" size=""/>
             <declare name="hour" type="Integer" array="False" size=""/>
             <declare name="minutes" type="Integer" array="False" size=""/>
             <declare name="lesson" type="Integer" array="False" size=""/>
@@ -40,23 +41,39 @@
                 <output expression="&quot;&#1059;&#1088;&#1086;&#1082;&#1086;&#1074; &#1086;&#1090; 1 &#1076;&#1086; 8&quot;" newline="True"/>
             </while>
             <assign variable="t" expression="hour * 60 + minutes"/>
-            <if expression="t % 60 &lt; 10">
-                <then>
-                    <assign variable="startText" expression="( t / 60 ) &amp; &quot; : 0 &quot; &amp; ( t % 60 )"/>
-                </then>
-                <else>
-                    <assign variable="startText" expression="( t / 60 ) &amp; &quot; : &quot; &amp; ( t % 60 )"/>
-                </else>
-            </if>
-            <if expression="t % 60 &lt; 10">
-                <then>
-                    <assign variable="endText" expression="( t / 60 ) &amp; &quot; : 0 &quot; &amp; ( t % 60 )"/>
-                </then>
-                <else>
-                    <assign variable="endText" expression="( t / 60 ) &amp; &quot; : &quot; &amp; ( t % 60 )"/>
-                </else>
-            </if>
-            <output expression="&quot;&#1059;&#1088;&#1086;&#1082;: &quot; &amp; startText &amp; &quot; - &quot; &amp; endText" newline="True"/>
+            <for variable="k" start="1" end="lessons" direction="inc" step="1">
+                <if expression="t % 60 &lt; 10">
+                    <then>
+                        <assign variable="startText" expression="( t / 60 ) &amp; &quot; : 0 &quot; &amp; ( t % 60 )"/>
+                    </then>
+                    <else>
+                        <assign variable="startText" expression="( t / 60 ) &amp; &quot; : &quot; &amp; ( t % 60 )"/>
+                    </else>
+                </if>
+                <if expression="t % 60 &lt; 10">
+                    <then>
+                        <assign variable="endText" expression="( t / 60 ) &amp; &quot; : 0 &quot; &amp; ( t % 60 )"/>
+                    </then>
+                    <else>
+                        <assign variable="endText" expression="( t / 60 ) &amp; &quot; : &quot; &amp; ( t % 60 )"/>
+                    </else>
+                </if>
+                <output expression="&quot;&#1059;&#1088;&#1086;&#1082;: &quot; &amp; startText &amp; &quot; - &quot; &amp; endText" newline="True"/>
+                <if expression="k &lt; lessons">
+                    <then>
+                        <if expression="k == 3">
+                            <then>
+                                <assign variable="t" expression="t + 2 * pause"/>
+                            </then>
+                            <else>
+                                <assign variable="t" expression="t + pause"/>
+                            </else>
+                        </if>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+            <output expression="&quot;&#1055;&#1086;&#1089;&#1083;&#1077;&#1076;&#1085;&#1080;&#1081; &#1079;&#1074;&#1086;&#1085;&#1086;&#1082;:&quot; &amp; endText" newline="True"/>
         </body>
     </function>
 </flowgorithm>
